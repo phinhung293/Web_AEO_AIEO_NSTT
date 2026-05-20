@@ -1,0 +1,213 @@
+:root {
+    --bg-color: #fdf2f8; 
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --accent-color: #db2777; 
+    --border-radius: 16px;
+}
+
+* {
+    box-shadow: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   NAVIGATION (Thanh điều hướng) - Hỗ trợ Responsive
+   ========================================================================== */
+nav {
+    background-color: var(--card-bg);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap; /* Tự động xuống dòng trên màn hình quá nhỏ */
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: bold;
+    transition: color 0.3s;
+    padding: 0.2rem 0.5rem;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   LAYOUT GRID (Khung chứa & Bento)
+   ========================================================================== */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem 1rem; /* Thu nhỏ padding một chút cho mobile */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    font-size: 2.2rem;
+}
+
+/* Thiết lập Grid hệ 12 cột cho màn hình máy tính */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+}
+
+/* Các khối Card */
+.bento-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+/* Chỉ bật hiệu ứng nhấc card khi người dùng dùng chuột (PC) */
+@media (hover: hover) {
+    .bento-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.bento-card h2 {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+/* Phân chia tỉ lệ các khối (Áp dụng riêng cho trang index.html nếu có xài grid) */
+.item-intro { grid-column: span 8; }
+.item-attributes { grid-column: span 4; }
+.item-faq { grid-column: span 7; }
+.item-tips { grid-column: span 5; }
+
+/* Các thành phần nội dung */
+ul, ol {
+    list-style-position: inside;
+    margin-left: 0.5rem;
+}
+
+li { margin-bottom: 0.5rem; }
+
+.img-fluid {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-top: 1rem;
+    object-fit: cover;
+}
+
+/* Chi tiết FAQ (Trang faq.html) */
+details {
+    background: var(--bg-color);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 1rem;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+details p {
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent-color);
+}
+
+/* Chân trang (Footer) */
+footer {
+    background-color: var(--card-bg);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+footer p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Xử lý Responsive cho từng thiết bị)
+   ========================================================================== */
+
+/* 1. Dành cho Máy tính bảng (Tablets - màn hình dưới 992px) */
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    /* Điều chỉnh lại tỉ lệ grid trên tablet để không bị quá hẹp */
+    .item-intro { grid-column: span 12; }
+    .item-attributes { grid-column: span 12; }
+    .item-faq { grid-column: span 12; }
+    .item-tips { grid-column: span 12; }
+}
+
+/* 2. Dành cho Điện thoại di động (Màn hình dưới 600px) */
+@media (max-width: 600px) {
+    body {
+        padding: 0; /* Bỏ padding body để tối ưu không gian viền màn hình */
+    }
+
+    nav {
+        gap: 0.8rem; /* Thu hẹp khoảng cách các nút menu trên điện thoại */
+        padding: 1rem;
+    }
+
+    nav a {
+        font-size: 0.9rem; /* Chữ nhỏ lại một chút để vừa một hàng dọc/ngang */
+    }
+
+    header {
+        margin-top: 1rem;
+        padding: 0 0.5rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Đưa toàn bộ layout Grid về thành block 1 cột thẳng đứng */
+    .bento-grid {
+        display: block;
+    }
+
+    .bento-card {
+        padding: 1.2rem; /* Giảm padding bên trong card để chữ có nhiều khoảng trống hiển thị hơn */
+        margin-bottom: 1rem;
+        border-radius: 12px; /* Bo góc nhỏ lại cho cân đối trên màn hình hẹp */
+    }
+
+    .bento-card h2 {
+        font-size: 1.2rem;
+    }
+}
